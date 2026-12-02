@@ -9,6 +9,7 @@ class Solution(object):
             curr = curr.next
             if curr ==None and i!=k-1:
                 return head
+            
         gn = curr
 
         prev = None
