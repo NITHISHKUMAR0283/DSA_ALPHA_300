@@ -8,14 +8,10 @@ class Solution(object):
             if curr_cookie == len(cookies):
                 minimum[0] = min(minimum[0], max(children))
                 return
-
             seen = set()
             for c in range(k):
-                if children[c] in seen:
+                if children[c] in seen or  children[c] + cookies[curr_cookie] >= minimum[0]:
                     continue
-                if children[c] + cookies[curr_cookie] >= minimum[0]:
-                    continue
-
                 seen.add(children[c])
                 children[c] += cookies[curr_cookie]
                 explore(children, curr_cookie + 1)
